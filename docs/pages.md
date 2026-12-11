@@ -23,7 +23,7 @@ Every page in the PacketWolf console, grouped by area. Routes are the paths in t
 
 | Page | Route | Purpose |
 |---|---|---|
-| Flow Monitor | `/flows` | Live Hubble flow monitor with verdicts, drops, and L7 context. |
+| Flow Monitor | `/flows` | Live Hubble flow monitor with verdicts, drops, and L7 context. Table view or a terminal-style Console view (colored lines, newest first, LIVE/POLLING status; stays dark in both themes). |
 | Topology History | `/topology` | Topology history — how the service graph evolved over time. |
 | Service Map | `/servicemap` | Live service map of who talks to whom. |
 | Heatmap | `/heatmap` | Traffic or risk heatmap across workloads. |
@@ -76,10 +76,10 @@ Every page in the PacketWolf console, grouped by area. Routes are the paths in t
 | Page | Route | Purpose |
 |---|---|---|
 | Diagnostics | `/diagnostics` | Diagnostics and suggested fixes for connectivity and policy issues. |
-| AI Hub | `/ai/hub` | AI Hub — Zeus copilot entry and AI-assisted network workflows. |
+| AI Hub | `/ai/hub` | AI Hub — Zyra copilot entry and AI-assisted network workflows. |
 | Kernel Intel | `/kernel` | Kernel intelligence — process-to-socket attribution and TCP lifecycle. |
 | War Room | `/war-room` | War Room collaborative incident surface. |
-| Zeus Catalog | `/ai/catalog` | Zeus / AI playbook and capability catalog. |
+| Zyra Catalog | `/ai/catalog` | Zyra / AI playbook and capability catalog. |
 | Graph Explorer | `/graph-explorer` | Explore the live risk/attack/dependency graph. |
 | CRD Manager | `/crds` | PacketWolf CRD manager (FlowPolicy, AutoPolicy, Containment, and more). |
 | AutoPolicy | `/autopolicy-engine` | AutoPolicy Engine — ML-scored least-privilege CiliumNetworkPolicy from real Hubble traffic, persistent learn/suggest/enforce jobs, and one-click namespace isolation (Open/Default-Deny/Zero-Trust). |
@@ -136,14 +136,14 @@ Every page in the PacketWolf console, grouped by area. Routes are the paths in t
 |---|---|---|
 | Settings | `/settings` | PacketWolf settings — appearance, auth-related preferences, and system options. |
 
-## Embeds (Zeus OS / CloudOS panels)
+## Embeds (Zyra OS / CloudOS panels)
 
 | Page | Route | Purpose |
 |---|---|---|
 | overview | `/embed/overview` | Primary Network overview — health, shortcuts, and summary cards for the PacketWolf console. |
 | workloads | `/embed/workloads` | Workload-centric embed panel. |
 | service map | `/embed/service-map` | Embeddable service map. |
-| flows | `/embed/flows` | Embeddable live flows panel. |
+| flows | `/embed/flows` | Embeddable live flows panel; also the full-screen Console view. |
 | threats | `/embed/threats` | Threat detections embed panel. |
 | policy wizard | `/embed/policy-wizard` | Policy creation wizard embed. |
 | war room | `/embed/war-room` | War Room embed. |
@@ -151,7 +151,7 @@ Every page in the PacketWolf console, grouped by area. Routes are the paths in t
 | external traffic | `/embed/external-traffic` | External / internet traffic embed. |
 | copilot | `/embed/copilot` | Ask Zyra / copilot embed chat. |
 | ai | `/embed/ai` | AI surfaces embed landing. |
-| zeus catalog | `/embed/zeus-catalog` | Zeus catalog embed. |
+| zyra catalog | `/embed/zyra-catalog` | Zyra catalog embed. |
 | playbooks | `/embed/playbooks` | Response playbooks embed. |
 | incident | `/embed/incident` | Incident embed panel. |
 | risk graph | `/embed/risk-graph` | Risk graph embed. |
@@ -198,5 +198,5 @@ Every page in the PacketWolf console, grouped by area. Routes are the paths in t
 | reports | `/embed/reports` | Reports embed. |
 | multicluster | `/embed/multicluster` | Multi-cluster embed. |
 | federation | `/embed/federation` | Federation embed. |
-| vm guard | `/embed/vm-guard` | VM Guard embed for Zeus OS. |
+| vm guard | `/embed/vm-guard` | VM Guard embed for Zyra OS. |
 | pod guard | `/embed/pod-guard` | Pod Guard embed. |
