@@ -3,7 +3,7 @@
 PacketWolf exposes a [Model Context Protocol](https://modelcontextprotocol.io) server so AI agents
 (Claude Code, Claude Desktop, and other MCP clients) can query your cluster's network intelligence.
 
-**Read-only by design.** This version ships 18 tools and every one of them is a read. There is no
+**Read-only by design.** Every tool is a read. The 18 `packetwolf_*` tools listed below are joined, from 2.0.0, by 53 `zyra_*` tools (see [Zyra tools](#zyra-tools)). There is no
 tool that creates, changes, deletes, applies, or executes anything, and there is no flag that turns
 one on.
 
@@ -87,6 +87,18 @@ namespace, so they are hidden from and refused to namespace-scoped credentials.
 Argument bounds: `limit` 1..200 (default 50), `offset` 0..100000, `namespace` an RFC 1123 name of at
 most 253 characters, `verdict` one of FORWARDED, DROPPED, ERROR, AUDIT, REDIRECTED, TRACED,
 TRANSLATED. `tools/list` returns the full JSON Schema for each tool.
+
+### Zyra tools
+
+From 2.0.0 the server also exposes 53 read-only `zyra_*` tools, generated from the Zyra copilot's
+tool registry (Zyra was called Zeus in 1.x), in addition to the tools above.
+
+- All are reads and carry `readOnlyHint: true`; the same redaction, size cap and audit apply.
+- Admin-only: `forensic_pack`, `rbac_ai`, `tenant_ai` and `enterprise_audit`.
+- Four preview/pilot tools are excluded.
+- Cluster-wide credentials only: namespace-scoped credentials are refused.
+- Still off by default; set `PACKETWOLF_MCP_ENABLED=true`. `tools/list` returns the exact set for
+  your credential.
 
 ## Safety model
 

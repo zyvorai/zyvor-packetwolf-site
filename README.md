@@ -20,7 +20,7 @@
 
 **Process-to-socket attribution** · **AutoPolicy for Cilium** · **Cross-layer root cause** · **Healer proposals, with chaos and replay records to document validation** · **Read-only MCP server for AI agents (opt-in)**
 
-[**Run it**](#run-it) · [**Console**](#the-console) · [**Security**](#security-model) · [**What you get**](#what-you-get) · [**New**](#new-in-this-release) · [**Docs**](#documentation) · [**Requirements**](#requirements) · [**Plans**](#plans-and-licence) · [**Talk to Zyvor**](https://zyvor.dev/?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
+[**Run it**](#run-it) · [**Console**](#the-console) · [**Security**](#security-model) · [**What you get**](#what-you-get) · [**New**](#new-in-200) · [**Docs**](#documentation) · [**Requirements**](#requirements) · [**Plans**](#plans-and-licence) · [**Talk to Zyvor**](https://zyvor.dev/?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
 
 </div>
 
@@ -36,7 +36,7 @@
 |---|---|
 | Tools show pod-to-pod traffic, not which process opened the socket | Kernel attribution: *which process* made *which call* |
 | Network policies are guesswork | AutoPolicy learns real traffic and suggests Cilium rules |
-| An incident spans DNS, the network, the kernel and Kubernetes | `netpred explain <service>`: one cross-layer root cause |
+| An incident spans DNS, the network, the kernel and Kubernetes | `packetwolf explain <service>`: one cross-layer root cause |
 | Several clusters, one opaque network | A single pane for topology and policy across clusters |
 | Podman and Docker containers are invisible to cluster tools | A node agent that surfaces non-Kubernetes containers |
 | Firefighting is reactive | A healer that proposes fixes, with chaos and replay records to document the validation |
@@ -44,6 +44,10 @@
 ## The console
 
 One web console for flows, topology, policy, approvals and audit. It has light and dark themes, a search palette (`Cmd/Ctrl+K`) and a phone layout. Pages show a dash or *not available* when data is missing, never an invented zero.
+
+**New in 2.0.0: the live flows Console.** Every flow as one colored line, newest first, drops in red, streaming as it happens. It stays dark in both themes, and it also opens full screen at `/embed/flows`.
+
+<img src="assets/screens/console-desktop-dark.jpg" alt="PacketWolf live flows Console: a terminal-style window streaming colored flow lines, dropped flows highlighted in red, with a LIVE indicator." width="100%">
 
 | Light | Dark |
 |---|---|
@@ -75,12 +79,12 @@ Deny by default; decided on the server, not in the browser. Full summary: [docs/
 
 <img src="assets/social-card.jpg" alt="Observe, attribute, learn, explain, heal: the five steps PacketWolf covers" width="100%">
 
-A web console, a CLI (`netpred`), a terminal UI and a REST API in one image.
+A web console, a CLI (`packetwolf`), a terminal UI and a REST API in one image. The console has a Table view and a Live flows Console view for flows, and the Zyra copilot's tools are available to AI agents over the opt-in MCP server.
 
 | Area | Pages and capabilities |
 |---|---|
 | **Overview** | Cluster health for Cilium, Hubble and PacketWolf itself; events; nodes; endpoints; containers (including non-Kubernetes ones); Cilium status |
-| **Observability** | Live flow monitor with verdicts, drops and L7 context; service map; heatmap; dependencies; latency; SLOs; DNS monitor; bandwidth; metrics; network changes |
+| **Observability** | Live flow monitor (Table or Console view) with verdicts, drops and L7 context; service map; heatmap; dependencies; latency; SLOs; DNS monitor; bandwidth; metrics; network changes |
 | **Security** | Policy editors (visual and rule builder) with approvals and baselines; ingress, egress and pod security; anomaly detection; workload containment; runtime security; encryption and WireGuard; mutual auth; compliance; audit log |
 | **Intelligence** | AutoPolicy, healer, root cause, war room, graph explorer, forecasting, troubleshooting, the Zyra network copilot |
 | **Operations** | Canary; chaos, replay, packet capture and mirror records (record-only); multi-cluster and Cluster Mesh; BGP peering; node drain; BPF Attachments |
@@ -90,7 +94,29 @@ A web console, a CLI (`netpred`), a terminal UI and a REST API in one image.
 
 90 desktop pages and 60 embeddable panels in the current console. Full list: [docs/pages.md](docs/pages.md).
 
-## New in this release
+## New in 2.0.0
+
+| | |
+|---|---|
+| **Renamed (breaking)** | See [Upgrading from 1.x](#upgrading-from-1x). |
+| **Zyra tools over MCP** | The read-only MCP server (`POST /api/mcp`) now also exposes 53 `zyra_*` read-only tools generated from Zyra's registry, in addition to the existing tools. `forensic_pack`, `rbac_ai`, `tenant_ai` and `enterprise_audit` are admin-only; four preview/pilot tools are excluded; cluster-wide credentials only. Still **off by default** (`PACKETWOLF_MCP_ENABLED=true`). |
+| **Live flows Console view** | A terminal-style window with colored flow lines, newest first, and a LIVE or POLLING status. Switch with the Table/Console toggle on the Flows page, or open it full screen at `/embed/flows`. It stays dark in both light and dark themes. |
+| **Newest flows** | Flow lists, tiles and stats now read the newest flows from Hubble; before, they could show data about a minute old. |
+| **Hubble over gRPC** | The API reads Hubble Relay over gRPC, including the live WebSocket stream, with no `hubble` subprocess per request. `PACKETWOLF_HUBBLE_TRANSPORT=auto\|grpc\|cli` (default `auto` falls back to the CLI). Relay TLS/mTLS is configurable with `PACKETWOLF_HUBBLE_TLS=true` (or an `https://` address) plus `_CA`, `_SERVER_NAME`, `_CERT` and `_KEY`. **Not claimed:** the TLS handshake has not been tested against a real TLS Relay. |
+| **Console polish** | The header and sign-in use the PacketWolf wolf mark; the verdict filter now also applies to live flows; Anomalies rows are keyboard accessible; Compliance reads "Audited n of N". |
+
+### Upgrading from 1.x
+
+2.0.0 renames the product surface, **with no aliases**:
+
+- Zeus is now **Zyra** (AI copilot): REST `/api/v1/network/zyra/*`, env `PACKETWOLF_ZYRA_*`.
+- NetPredator is now **PacketWolf**; the CLI binary `netpred` is now `packetwolf` (for example `packetwolf explain <service>`).
+- Environment variables `NETPRED_*` are now `PACKETWOLF_*`.
+- The CRD kind is `PacketWolfAutoPolicy`, and all 9 CRDs share one API group, `packetwolf.zyvor.dev`.
+
+The migration guide ("Upgrading to the renamed release") ships with the release notes.
+
+## Added in 2026.10.26.1
 
 | | |
 |---|---|
@@ -98,11 +124,7 @@ A web console, a CLI (`netpred`), a terminal UI and a REST API in one image.
 | **Network changes** | Records which link, address, route or neighbour changed on a node, and when, and derives findings such as *default route removed*, *uplink down* and *MTU changed*. Linux only. |
 | **Per-second metrics** | One-second resolution rates for flows, API requests, 5xx responses and node network counters, kept for the last 15 minutes. Unavailable sources say so; nothing is invented. |
 | **Node isolation (shadow)** | A dry run of isolating a node: which pods would be evicted, which services would lose endpoints, what the healer would do, and the blast radius. It changes nothing in the cluster. |
-| **MCP server** | `POST /api/mcp` exposes 18 read-only tools to AI agents (Claude Code, Claude Desktop and other MCP clients). **Off by default.** Uses the same authentication as the REST API and is stricter about who may call it. |
-
-## Next release
-
-Built and documented, **not in the published image yet** (the image today is `2026.10.26.1`; release notes will say which tag carries these): the Netra-style console with search palette and phone layout, namespace-scoped accounts, approvals with separate duties, server-side sign-out, complete OpenAPI, and safer chart defaults (random first-install credentials, cluster-network trust off, bundled pinned `kubectl`, node maintenance opt-in).
+| **MCP server** | `POST /api/mcp` exposes 18 read-only tools (Zyra tools were added in 2.0.0, see above) to AI agents (Claude Code, Claude Desktop and other MCP clients). **Off by default.** Uses the same authentication as the REST API and is stricter about who may call it. |
 
 ## Run it
 
@@ -116,7 +138,7 @@ docker run -d --name packetwolf -p 9191:9191 \
   ghcr.io/zyvorai/zyvor-packetwolf:latest
 ```
 
-Give it about 20 seconds to start, then open `http://localhost:9191` and sign in as `admin` with the password you set. `GET /health` reports `degraded` until Kubernetes and Hubble are reachable. Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states; the console itself, sign-in and the pages that read the host work.
+To pin the 2.0.0 release, use `ghcr.io/zyvorai/zyvor-packetwolf:2.0.0` instead of `:latest`. Give it about 20 seconds to start, then open `http://localhost:9191` and sign in as `admin` with the password you set. `GET /health` reports `degraded` until Kubernetes and Hubble are reachable. Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states; the console itself, sign-in and the pages that read the host work.
 
 To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mcp.md](docs/mcp.md).
 
