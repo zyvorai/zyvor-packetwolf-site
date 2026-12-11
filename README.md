@@ -45,6 +45,10 @@
 
 One web console for flows, topology, policy, approvals and audit. It has light and dark themes, a search palette (`Cmd/Ctrl+K`) and a phone layout. Pages show a dash or *not available* when data is missing, never an invented zero.
 
+**New in 2.0.0: the live flows Console.** Every flow as one colored line, newest first, drops in red, streaming as it happens. It stays dark in both themes, and it also opens full screen at `/embed/flows`.
+
+<img src="assets/screens/console-desktop-dark.jpg" alt="PacketWolf live flows Console: a terminal-style window streaming colored flow lines, dropped flows highlighted in red, with a LIVE indicator." width="100%">
+
 | Light | Dark |
 |---|---|
 | <img src="assets/screens/servicemap-desktop-light.jpg" alt="Service Map, light"> | <img src="assets/screens/servicemap-desktop-dark.jpg" alt="Service Map, dark"> |
