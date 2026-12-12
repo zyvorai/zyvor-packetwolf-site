@@ -138,7 +138,7 @@ docker run -d --name packetwolf -p 9191:9191 \
   ghcr.io/zyvorai/zyvor-packetwolf:latest
 ```
 
-To pin the 2.0.0 release, use `ghcr.io/zyvorai/zyvor-packetwolf:2.0.0` instead of `:latest`. Give it about 20 seconds to start, then open `http://localhost:9191` and sign in as `admin` with the password you set. `GET /health` reports `degraded` until Kubernetes and Hubble are reachable. Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states; the console itself, sign-in and the pages that read the host work.
+Give it about 20 seconds to start, then open `http://localhost:9191` and sign in as `admin` with the password you set. `GET /health` reports `degraded` until Kubernetes and Hubble are reachable. Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states; the console itself, sign-in and the pages that read the host work.
 
 To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mcp.md](docs/mcp.md).
 

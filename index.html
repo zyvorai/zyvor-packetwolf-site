@@ -210,7 +210,7 @@ docker run -d --name packetwolf -p 9191:9191 \
 http://localhost:9191</pre>
       </div>
       <div>
-        <p style="margin-top:0">The image runs the API and the web console on port 9191. Nothing ships with a default password or key: the three secrets above are required. Give it about 20 seconds to start, then sign in as <code>admin</code>. To pin the 2.0.0 release, use <code>ghcr.io/zyvorai/zyvor-packetwolf:2.0.0</code> instead of <code>:latest</code>.</p>
+        <p style="margin-top:0">The image runs the API and the web console on port 9191. Nothing ships with a default password or key: the three secrets above are required. Give it about 20 seconds to start, then sign in as <code>admin</code>.</p>
         <p>Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states. For the full experience, <a href="https://zyvor.dev/poc?utm_source=pages&utm_medium=packetwolf&utm_campaign=run">start a 30-day PoC</a>; deployment packages come with it.</p>
         <p class="note" style="margin:0">Linux x86_64 image. An arm64 image is not published yet.</p>
       </div>
