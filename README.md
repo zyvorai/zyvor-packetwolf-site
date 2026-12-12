@@ -86,13 +86,29 @@ A web console, a CLI (`packetwolf`), a terminal UI and a REST API in one image. 
 | **Overview** | Cluster health for Cilium, Hubble and PacketWolf itself; events; nodes; endpoints; containers (including non-Kubernetes ones); Cilium status |
 | **Observability** | Live flow monitor (Table or Console view) with verdicts, drops and L7 context; service map; heatmap; dependencies; latency; SLOs; DNS monitor; bandwidth; metrics; network changes |
 | **Security** | Policy editors (visual and rule builder) with approvals and baselines; ingress, egress and pod security; anomaly detection; workload containment; runtime security; encryption and WireGuard; mutual auth; compliance; audit log |
-| **Intelligence** | AutoPolicy, healer, root cause, war room, graph explorer, forecasting, troubleshooting, the Zyra network copilot |
+| **Intelligence** | Kernel Intel (process-to-pod attribution), AutoPolicy, healer, root cause, war room, graph explorer, forecasting, troubleshooting, the Zyra network copilot |
 | **Operations** | Canary; chaos, replay, packet capture and mirror records (record-only); multi-cluster and Cluster Mesh; BGP peering; node drain; BPF Attachments |
 | **Networking** | Load balancer, ingress, egress gateway, service mesh, kube-proxy replacement, IPAM, cost analytics |
 | **eBPF data** | Conntrack table, policy map, IP cache, load-balancer map, drop analytics |
 | **System** | Settings, users, roles and namespace scopes, SSO (OIDC, SAML, LDAP), API access, a generated OpenAPI spec of every route |
 
-90 desktop pages and 60 embeddable panels in the current console. Full list: [docs/pages.md](docs/pages.md).
+About 90 pages and 60 embeddable panels in the console's navigation. Full list: [docs/pages.md](docs/pages.md).
+
+## Kernel intelligence: which process made the call
+
+Cilium and Hubble show which pods talked. PacketWolf's node agent adds *who inside the node*: it joins every socket to the process, container and pod that owns it, so a flow no longer ends at an IP address.
+
+| | |
+|---|---|
+| **Process attribution** | Resolves socket to process to container to pod from procfs (`/proc/net/tcp`, `/proc/PID/fd`, `/proc/PID/cgroup`). Recognizes Docker, containerd and CRI-O containers. |
+| **Connection lifecycle** | Watches each attributed TCP connection change state: SYN_SENT, ESTABLISHED, FIN_WAIT, closed. |
+| **DNS consumers** | Shows which processes and pods are talking to port 53. |
+| **Behavioral fingerprints** | A CPU, I/O and memory profile per process (from `/proc/PID/status`, `io` and `stat`), and drift away from it. |
+| **Cross-layer explanation** | `packetwolf explain <service>` joins kernel, flow, DNS and policy state into one root-cause explanation. The same engine feeds the incidents view in the terminal UI. |
+
+Use it from the CLI (`packetwolf kernel connections`, `dns`, `fingerprints`, `capability`), the REST API (`/api/v1/kernel/*`) or the **Kernel Intel** page in the console.
+
+**Boundaries:** it reads procfs only, so it needs no eBPF privileges. It never reads command lines, environment variables or payloads. Linux nodes only, through the node agent. **Not claimed:** optional eBPF syscall and latency tracers exist in the code but are not part of the console or of what is described here.
 
 ## New in 2.0.0
 
