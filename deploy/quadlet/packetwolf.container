@@ -1,0 +1,29 @@
+# Rootless Podman + systemd. Install for your user:
+#   mkdir -p ~/.config/containers/systemd ~/.config/packetwolf
+#   cp packetwolf.container packetwolf-redis.container packetwolf.network ~/.config/containers/systemd/
+#   cp ../compose/packetwolf.env.example ~/.config/packetwolf/packetwolf.env   # fill in, chmod 600
+#   systemctl --user daemon-reload && systemctl --user start packetwolf
+#   loginctl enable-linger "$USER"     # keep it running after you log out
+[Unit]
+Description=PacketWolf API and console
+Requires=packetwolf-redis.service
+After=packetwolf-redis.service
+
+[Container]
+Image=ghcr.io/zyvorai/zyvor-packetwolf:latest
+ContainerName=packetwolf
+Network=packetwolf.network
+PublishPort=127.0.0.1:9191:9191
+EnvironmentFile=%h/.config/packetwolf/packetwolf.env
+Volume=packetwolf-data.volume:/var/lib/packetwolf
+Tmpfs=/tmp
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

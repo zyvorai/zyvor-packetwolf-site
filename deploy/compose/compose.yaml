@@ -1,0 +1,42 @@
+# PacketWolf evaluation stack: the API + console and the Redis it uses.
+#
+#   cp packetwolf.env.example packetwolf.env   # then fill in the three secrets
+#   docker compose up -d                       # or: podman compose up -d
+#
+# Console: http://localhost:9191   Health: http://localhost:9191/health
+# Pin PACKETWOLF_TAG to a release tag for anything you keep.
+name: packetwolf
+
+services:
+  packetwolf:
+    image: ghcr.io/zyvorai/zyvor-packetwolf:${PACKETWOLF_TAG:-latest}
+    restart: unless-stopped
+    env_file: packetwolf.env
+    ports:
+      - "${PACKETWOLF_BIND:-127.0.0.1}:${PACKETWOLF_PORT:-9191}:9191"
+    volumes:
+      - packetwolf-data:/var/lib/packetwolf
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - redis
+
+  # The image looks for Redis at redis://redis:6379 by default.
+  redis:
+    image: docker.io/library/redis:7-alpine
+    restart: unless-stopped
+    # The image's root entrypoint needs capabilities we drop, so run as its redis user.
+    user: "999:999"
+    volumes:
+      - packetwolf-redis:/data
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  packetwolf-data:
+  packetwolf-redis:
