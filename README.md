@@ -2,7 +2,7 @@
 
 # PacketWolf
 
-[![Image: ghcr.io](https://img.shields.io/badge/image-ghcr.io%2Fzyvorai%2Fzyvor--packetwolf-0071e3?style=flat-square&labelColor=1d1d1f&logo=docker&logoColor=white)](https://github.com/zyvorai/zyvor-packetwolf-site/pkgs/container/zyvor-packetwolf)
+[![Image: ghcr.io](https://img.shields.io/badge/image-ghcr.io%2Fzyvorai%2Fzyvor--packetwolf-0071e3?style=flat-square&labelColor=1d1d1f&logo=docker&logoColor=white)](https://github.com/orgs/zyvorai/packages/container/package/zyvor-packetwolf)
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-packetwolf-site?style=flat-square&color=0071e3&labelColor=1d1d1f&label=release)](https://github.com/zyvorai/zyvor-packetwolf-site/releases)
 [![Platform: Linux x86_64](https://img.shields.io/badge/platform-linux%20x86__64-0071e3?style=flat-square&labelColor=1d1d1f)](#requirements)
 [![Cilium](https://img.shields.io/badge/cilium-first-ff9f0a?style=flat-square&labelColor=1d1d1f)](#requirements)
@@ -111,6 +111,8 @@ Use it from the CLI (`packetwolf kernel connections`, `dns`, `fingerprints`, `ca
 **Boundaries:** it reads procfs only, so it needs no eBPF privileges. It never reads command lines, environment variables or payloads. Linux nodes only, through the node agent. **Not claimed:** optional eBPF syscall and latency tracers exist in the code but are not part of the console or of what is described here.
 
 ## New in 2.0.0
+
+> **What the public image contains (checked 2026-12-20).** `ghcr.io/zyvorai/zyvor-packetwolf:latest` is the same image as `2026.10.26.1`, built 2026-10-26; there is no `2.0.x` tag yet. Inspecting it shows the live flows Console view, the MCP server and the kernel API, but still the 1.x names: `NETPRED_*` variables and a `/network/zeus` route. So the 2.0.0 rename, the `PACKETWOLF_HUBBLE_TRANSPORT` setting and the Zyra MCP tools below describe the 2.0.0 build, not what `docker run` gives you today. `GET /health` on the public image reports `version` `1.0.0`.
 
 | | |
 |---|---|
