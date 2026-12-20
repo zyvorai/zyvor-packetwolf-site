@@ -156,6 +156,8 @@ docker run -d --name packetwolf -p 9191:9191 \
 
 Give it about 20 seconds to start, then open `http://localhost:9191` and sign in as `admin` with the password you set. `GET /health` reports `degraded` until Kubernetes and Hubble are reachable. Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states; the console itself, sign-in and the pages that read the host work.
 
+Files for running it under Compose or as a systemd service are in [deploy/](deploy); the walkthrough is [docs/install.md](docs/install.md).
+
 To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mcp.md](docs/mcp.md).
 
 **In a cluster.** The full experience needs the API to reach Kubernetes and Hubble. The Helm chart and the install guide come with a trial or subscription. The chart generates a random admin password and API key on first install, trusts no caller by default and bundles a pinned `kubectl`; behind an ingress, set `api.trustedProxies` to the proxy's CIDR so lockouts and rate limits see real client addresses. Deployment packages: [book a 30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_run).
@@ -163,6 +165,7 @@ To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mc
 ## Documentation
 
 - [Feature guide (PDF, 29 pages)](downloads/PacketWolf-Feature-Guide.pdf): access, first workflows, the security model and every capability, with screenshots
+- [Install and operate](docs/install.md): Compose and rootless Podman (Quadlet) files, verify, upgrade, uninstall
 - [Security summary](docs/security.md)
 - [Page index](docs/pages.md)
 - [MCP server](docs/mcp.md)

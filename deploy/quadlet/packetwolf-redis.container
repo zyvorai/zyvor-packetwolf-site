@@ -1,0 +1,19 @@
+[Unit]
+Description=Redis for PacketWolf
+
+[Container]
+Image=docker.io/library/redis:7-alpine
+ContainerName=redis
+Network=packetwolf.network
+Volume=packetwolf-redis.volume:/data
+# Run as the image's redis user: its root entrypoint needs capabilities we drop.
+User=999
+Group=999
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
