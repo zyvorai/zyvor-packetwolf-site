@@ -19,7 +19,7 @@
 
 **Process-to-socket attribution** · **AutoPolicy for Cilium** · **Cross-layer root cause** · **Healer proposals, with chaos and replay records to document validation** · **Read-only MCP server for AI agents (opt-in)**
 
-[**Run it**](#run-it) · [**Console**](#the-console) · [**Security**](#security-model) · [**What you get**](#what-you-get) · [**New**](#new-in-200) · [**Docs**](#documentation) · [**Requirements**](#requirements) · [**Plans**](#plans-and-licence) · [**Talk to Zyvor**](https://zyvor.dev/?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
+[**Run it**](#run-it) · [**Console**](#the-console) · [**Security**](#security-model) · [**What you get**](#what-you-get) · [**New**](#new-in-200) · [**Docs**](#documentation) · [**Requirements**](#requirements) · [**Plans**](#licence) · [**Talk to Zyvor**](https://zyvor.dev/?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
 
 </div>
 
@@ -153,22 +153,6 @@ To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mc
 | **Kernel** | eBPF features (attribution, BPF Attachments, Network changes) need a Linux host with BPF available to the agent; elsewhere they report *unavailable* and never show invented data. |
 | **Secrets** | `JWT_SECRET` (32+ characters), `PACKETWOLF_ADMIN_API_KEY` and `PACKETWOLF_ADMIN_PASSWORD` are required. Nothing ships with a default password or key. |
 
-## Plans and licence
-
-PacketWolf is proprietary software distributed in binary form under the [PacketWolf licence](LICENSE).
-
-| Plan | What you get | Elsewhere (USD, excl. tax) | India (INR, incl. 18% GST) |
-|---|---|---|---|
-| **Professional** | Entry edition, updates and upgrades, business-hours support | USD 29 per managed core per year | INR 2,874 per managed core per year |
-| **Enterprise** | Advanced edition, updates and upgrades, priority support | USD 49 per managed core per year | INR 4,857 per managed core per year |
-| **Premium** | Contracted scope with 24x7 critical intake | Quote | Quote |
-
-Priced per managed core with an annual minimum of USD 3,000 (INR 297,360 incl. GST in India); the minimum is an annual contract value and applies after discounts. Volume: 256-499 cores -10%, 500-999 -15%, 1,000 and above -20%; multi-year: 2 years -5%, 3 years -10%; discounts capped at 25% together.
-
-Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking where a buy page exists; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact [sales@zyvor.dev](mailto:sales@zyvor.dev).
-
-Trial: a 30-day trial key comes with the deployment package; no data is lost when it ends. Buy / get a quote: [zyvor.dev/buy](https://zyvor.dev/buy).
-
 ## Verify what you pulled
 
 ```bash
@@ -188,8 +172,14 @@ The [package page](https://github.com/orgs/zyvorai/packages/container/package/zy
 
 </div>
 
-## License
+## Licence
 
-Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+**Free** on up to 3 nodes for your own use, production included.\
+**Free to evaluate** for 60 days on any number of nodes (not for production).\
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-**Free, with no order** ([PacketWolf Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
+
+PacketWolf is proprietary software distributed in binary form. A 30-day trial key comes with the deployment package; no data is lost when it ends.
