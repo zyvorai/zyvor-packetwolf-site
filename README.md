@@ -3,7 +3,6 @@
 # PacketWolf
 
 [![Image: ghcr.io](https://img.shields.io/badge/image-ghcr.io%2Fzyvorai%2Fzyvor--packetwolf-0071e3?style=flat-square&labelColor=1d1d1f&logo=docker&logoColor=white)](https://github.com/orgs/zyvorai/packages/container/package/zyvor-packetwolf)
-[![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-packetwolf-site?style=flat-square&color=0071e3&labelColor=1d1d1f&label=release)](https://github.com/zyvorai/zyvor-packetwolf-site/releases)
 [![Platform: Linux x86_64](https://img.shields.io/badge/platform-linux%20x86__64-0071e3?style=flat-square&labelColor=1d1d1f)](#requirements)
 [![Cilium](https://img.shields.io/badge/cilium-first-ff9f0a?style=flat-square&labelColor=1d1d1f)](#requirements)
 [![License: Zyvor Production v2.0](https://img.shields.io/badge/License-Zyvor%20Production%20v2.0-0071e3)](LICENSE)
@@ -114,35 +113,7 @@ Use it from the CLI (`packetwolf kernel connections`, `dns`, `fingerprints`, `ca
 
 > **What the public image contains (checked 2026-12-20).** `ghcr.io/zyvorai/zyvor-packetwolf:latest` is the same image as `2026.10.26.1`, built 2026-10-26; there is no `2.0.x` tag yet. Inspecting it shows the live flows Console view, the MCP server and the kernel API, but still the 1.x names: `NETPRED_*` variables and a `/network/zeus` route. So the 2.0.0 rename, the `PACKETWOLF_HUBBLE_TRANSPORT` setting and the Zyra MCP tools below describe the 2.0.0 build, not what `docker run` gives you today. `GET /health` on the public image reports `version` `1.0.0`.
 
-| | |
-|---|---|
-| **Renamed (breaking)** | See [Upgrading from 1.x](#upgrading-from-1x). |
-| **Zyra tools over MCP** | The read-only MCP server (`POST /api/mcp`) now also exposes 53 `zyra_*` read-only tools generated from Zyra's registry, in addition to the existing tools. `forensic_pack`, `rbac_ai`, `tenant_ai` and `enterprise_audit` are admin-only; four preview/pilot tools are excluded; cluster-wide credentials only. Still **off by default** (`PACKETWOLF_MCP_ENABLED=true`). |
-| **Live flows Console view** | A terminal-style window with colored flow lines, newest first, and a LIVE or POLLING status. Switch with the Table/Console toggle on the Flows page, or open it full screen at `/embed/flows`. It stays dark in both light and dark themes. |
-| **Newest flows** | Flow lists, tiles and stats now read the newest flows from Hubble; before, they could show data about a minute old. |
-| **Hubble over gRPC** | The API reads Hubble Relay over gRPC, including the live WebSocket stream, with no `hubble` subprocess per request. `PACKETWOLF_HUBBLE_TRANSPORT=auto\|grpc\|cli` (default `auto` falls back to the CLI). Relay TLS/mTLS is configurable with `PACKETWOLF_HUBBLE_TLS=true` (or an `https://` address) plus `_CA`, `_SERVER_NAME`, `_CERT` and `_KEY`. **Not claimed:** the TLS handshake has not been tested against a real TLS Relay. |
-| **Console polish** | The header and sign-in use the PacketWolf wolf mark; the verdict filter now also applies to live flows; Anomalies rows are keyboard accessible; Compliance reads "Audited n of N". |
-
-### Upgrading from 1.x
-
-2.0.0 renames the product surface, **with no aliases**:
-
-- Zeus is now **Zyra** (AI copilot): REST `/api/v1/network/zyra/*`, env `PACKETWOLF_ZYRA_*`.
-- NetPredator is now **PacketWolf**; the CLI binary `netpred` is now `packetwolf` (for example `packetwolf explain <service>`).
-- Environment variables `NETPRED_*` are now `PACKETWOLF_*`.
-- The CRD kind is `PacketWolfAutoPolicy`, and all 9 CRDs share one API group, `packetwolf.zyvor.dev`.
-
-The migration guide ("Upgrading to the renamed release") ships with the release notes.
-
-## Added in 2026.10.26.1
-
-| | |
-|---|---|
-| **BPF Attachments** | Lists the eBPF programs PacketWolf expects to be attached, whether each really is, and flags drift, so a silent loss of a hook after a NIC or kernel change is visible. On a Cilium cluster it also lists Cilium's own datapath programs: the core ones are expected, the rest are shown as observed. Read-only. |
-| **Network changes** | Records which link, address, route or neighbour changed on a node, and when, and derives findings such as *default route removed*, *uplink down* and *MTU changed*. Linux only. |
-| **Per-second metrics** | One-second resolution rates for flows, API requests, 5xx responses and node network counters, kept for the last 15 minutes. Unavailable sources say so; nothing is invented. |
-| **Node isolation (shadow)** | A dry run of isolating a node: which pods would be evicted, which services would lose endpoints, what the healer would do, and the blast radius. It changes nothing in the cluster. |
-| **MCP server** | `POST /api/mcp` exposes 18 read-only tools (Zyra tools were added in 2.0.0, see above) to AI agents (Claude Code, Claude Desktop and other MCP clients). **Off by default.** Uses the same authentication as the REST API and is stricter about who may call it. |
+What 2.0.0 and 2026.10.26.1 add, and how to upgrade from 1.x (a breaking rename of `NETPRED_*` variables to `PACKETWOLF_*`, with no aliases): [build notes](docs/releases.md).
 
 ## Run it
 
@@ -171,6 +142,7 @@ To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mc
 - [Security summary](docs/security.md)
 - [Page index](docs/pages.md)
 - [MCP server](docs/mcp.md)
+- [Build notes and upgrading from 1.x](docs/releases.md)
 
 ## Requirements
 
@@ -204,7 +176,7 @@ docker pull ghcr.io/zyvorai/zyvor-packetwolf:latest
 docker image inspect ghcr.io/zyvorai/zyvor-packetwolf:latest --format '{{index .RepoDigests 0}}'
 ```
 
-Release notes list the digest of each published tag.
+The [package page](https://github.com/orgs/zyvorai/packages/container/package/zyvor-packetwolf) lists the published tags and their digests.
 
 ## Part of the Zyvor platform
 
