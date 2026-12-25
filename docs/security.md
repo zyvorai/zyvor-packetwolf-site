@@ -1,6 +1,6 @@
 # Security summary
 
-How PacketWolf decides who can see and do what. This page describes the current PacketWolf build; the published container image is updated at each release, so check the [release notes](https://github.com/zyvorai/zyvor-packetwolf-site/releases) for the tag that carries a feature. The [feature guide (PDF)](../downloads/PacketWolf-Feature-Guide.pdf) has the full detail.
+How PacketWolf decides who can see and do what. This page describes the current PacketWolf build; the published container image is updated at each release, so check the [build notes](releases.md) for what a tag carries. The [feature guide (PDF)](../downloads/PacketWolf-Feature-Guide.pdf) has the full detail.
 
 PacketWolf is **deny by default**: every request needs a credential, and what a credential may see or do is decided on the server, never only in the browser.
 
