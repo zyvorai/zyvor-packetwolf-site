@@ -12,7 +12,7 @@
 [![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
 [![Run the image](https://img.shields.io/badge/Run_the_image_in_a_minute-ff9f0a?style=for-the-badge)](#run-it)
 
-<img src="assets/hero-dark.jpg" alt="PacketWolf: know which process made the call. Fix it before it pages you." width="100%">
+<img src="docs/assets/hero.svg" width="100%" alt="PacketWolf: know which process made the call. Fix it before it pages you.">
 
 ### Know which process made the call. Fix it before it pages you.
 
