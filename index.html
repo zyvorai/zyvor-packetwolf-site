@@ -226,7 +226,7 @@ http://localhost:9191</pre>
       </div>
       <div>
         <p style="margin-top:0">The image runs the API and the web console on port 9191. Nothing ships with a default password or key: the three secrets above are required. Give it about 20 seconds to start, then sign in as <code>admin</code>.</p>
-        <p>Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states. For the full experience, <a href="https://zyvor.dev/poc?utm_source=pages&utm_medium=packetwolf&utm_campaign=run">start a 30-day PoC</a>; deployment packages come with it.</p>
+        <p>Without a Kubernetes cluster and Cilium behind it, pages that depend on cluster data show their empty states. For the full experience, <a href="https://zyvor.dev/poc?utm_source=pages&utm_medium=packetwolf&utm_campaign=run">start a 60-day evaluation</a>; deployment packages come with it.</p>
         <p class="note" style="margin:0">Linux x86_64 image. An arm64 image is not published yet.</p>
       </div>
     </div>
@@ -249,7 +249,7 @@ kubectl -n packetwolf-system get secret packetwolf-secret \
       </div>
       <div>
         <p style="margin-top:0">Needs Kubernetes with Cilium and Hubble. The chart generates a random admin password and API key on first install, trusts no caller by default, and bundles a pinned <code>kubectl</code>. Behind an ingress, list the proxy so lockouts and rate limits see real client addresses.</p>
-        <p>The container image is published at <code>ghcr.io/zyvorai/zyvor-packetwolf</code> (Linux x86_64). The chart and the install guide ship with the deployment package: <a href="https://zyvor.dev/poc?utm_source=pages&utm_medium=packetwolf&utm_campaign=cluster">book a 30-day PoC</a>.</p>
+        <p>The container image is published at <code>ghcr.io/zyvorai/zyvor-packetwolf</code> (Linux x86_64). The chart and the install guide ship with the deployment package: <a href="https://zyvor.dev/poc?utm_source=pages&utm_medium=packetwolf&utm_campaign=cluster">book a 60-day evaluation</a>.</p>
       </div>
     </div>
   </section>

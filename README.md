@@ -9,7 +9,7 @@
 [![License: Zyvor Production v2.0](https://img.shields.io/badge/License-Zyvor%20Production%20v2.0-0071e3)](LICENSE)
 
 [![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
-[![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
+[![60-day evaluation](https://img.shields.io/badge/60--day_evaluation-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
 [![Run the image](https://img.shields.io/badge/Run_the_image_in_a_minute-ff9f0a?style=for-the-badge)](#run-it)
 
 <img src="docs/assets/hero.svg" width="100%" alt="PacketWolf: know which process made the call. Fix it before it pages you.">
@@ -162,7 +162,7 @@ Files for running it under Compose or as a systemd service are in [deploy/](depl
 
 To turn on the MCP server, add `-e PACKETWOLF_MCP_ENABLED=true` and see [docs/mcp.md](docs/mcp.md).
 
-**In a cluster.** The full experience needs the API to reach Kubernetes and Hubble. The Helm chart and the install guide come with a trial or subscription. The chart generates a random admin password and API key on first install, trusts no caller by default and bundles a pinned `kubectl`; behind an ingress, set `api.trustedProxies` to the proxy's CIDR so lockouts and rate limits see real client addresses. Deployment packages: [book a 30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_run).
+**In a cluster.** The full experience needs the API to reach Kubernetes and Hubble. The Helm chart and the install guide come with a trial or subscription. The chart generates a random admin password and API key on first install, trusts no caller by default and bundles a pinned `kubectl`; behind an ingress, set `api.trustedProxies` to the proxy's CIDR so lockouts and rate limits see real client addresses. Deployment packages: [book a 60-day evaluation](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_run).
 
 ## Documentation
 
