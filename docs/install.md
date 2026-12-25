@@ -106,7 +106,7 @@ podman volume export packetwolf-data > packetwolf-data.tar     # Docker: use a h
 ```
 
 > Upgrading across the 1.x to 2.0 rename is breaking (variables `NETPRED_*` became
-> `PACKETWOLF_*`). The migration guide ships with the release notes. No 2.0 tag
+> `PACKETWOLF_*`). See [upgrading from 1.x](releases.md#upgrading-from-1x). No 2.0 tag
 > is published on the public image yet, so this applies once one is.
 
 ## Uninstall
