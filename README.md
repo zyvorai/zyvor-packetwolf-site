@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-packetwolf-site?style=flat-square&color=0071e3&labelColor=1d1d1f&label=release)](https://github.com/zyvorai/zyvor-packetwolf-site/releases)
 [![Platform: Linux x86_64](https://img.shields.io/badge/platform-linux%20x86__64-0071e3?style=flat-square&labelColor=1d1d1f)](#requirements)
 [![Cilium](https://img.shields.io/badge/cilium-first-ff9f0a?style=flat-square&labelColor=1d1d1f)](#requirements)
-[![License: proprietary](https://img.shields.io/badge/license-proprietary%20binary-0071e3?style=flat-square&labelColor=1d1d1f)](LICENSE)
+[![License: Zyvor Production v2.0](https://img.shields.io/badge/License-Zyvor%20Production%20v2.0-0071e3)](LICENSE)
 
 [![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
 [![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=packetwolf&utm_campaign=readme_hero)
@@ -215,3 +215,9 @@ Release notes list the digest of each published tag.
 © 2026 ZyvorAI Labs Private Limited · [zyvor.dev](https://zyvor.dev) · [info@zyvor.dev](mailto:info@zyvor.dev)
 
 </div>
+
+## License
+
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+
+**Free, with no order** ([PacketWolf Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
