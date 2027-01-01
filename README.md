@@ -168,7 +168,7 @@ The [package page](https://github.com/orgs/zyvorai/packages/container/package/zy
 
 <div align="center">
 
-© 2026 ZyvorAI Labs Private Limited · [zyvor.dev](https://zyvor.dev) · [info@zyvor.dev](mailto:info@zyvor.dev)
+© 2027 ZyvorAI Labs Private Limited · [zyvor.dev](https://zyvor.dev) · [info@zyvor.dev](mailto:info@zyvor.dev)
 
 </div>
 
